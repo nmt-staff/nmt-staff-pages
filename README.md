@@ -70,7 +70,34 @@ docker build -t nmt-staff-pages .
 docker run --env-file .env -p 5784:5784 nmt-staff-pages
 ```
 
-The image is published as `ghcr.io/nmt-staff/nmt-staff-pages` by `.github/workflows/deploy.yml`. Multiple developers can be hosted on the same server: each instance gets its own `.env`, and the `-<endpoint>` suffix for the app/container name is configured manually on the server for the first deploy.
+The deploy workflow `.github/workflows/deploy.yml` is started manually: **Actions → Build and Deploy NMT-Staff Pages → Run workflow**, with the developer `endpoint` as input. It publishes the image `ghcr.io/nmt-staff/nmt-staff-pages-<endpoint>` (tags: commit SHA and `latest`) and runs `/opt/scripts/deploy-app.sh nmt-staff-pages-<endpoint> <sha>` on the server.
+
+Each developer gets an isolated image, container and compose file named after their endpoint. For the first deploy of a new endpoint, create on the server:
+
+- `/opt/compose/apps/compose.nmt-staff-pages-<endpoint>.yml`:
+
+```yaml
+services:
+  nmt-staff-pages-<endpoint>:
+    image: ghcr.io/nmt-staff/nmt-staff-pages-<endpoint>:${IMAGE_TAG:-latest}
+    container_name: nmt-staff-pages-<endpoint>
+    restart: unless-stopped
+    env_file: [/opt/secrets/nmt-staff-pages-<endpoint>.env]
+    networks: [proxy-net]
+networks:
+  proxy-net:
+    external: true
+```
+
+- `/opt/secrets/nmt-staff-pages-<endpoint>.env` with `NMT_STAFF_URL`, `DEVELOPER_ENDPOINT=<endpoint>` and `PORT=5785`.
+- a Caddy site block for the developer's personal domain, for example:
+
+```caddy
+me.ovcharenski.ru {
+    import common_headers
+    reverse_proxy nmt-staff-pages-ovcharenski:5785
+}
+```
 
 ## Project structure
 
