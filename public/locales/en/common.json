@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "nmtStaff": "NMT Staff"
+  },
+  "sections": {
+    "projects": "Projects"
+  },
+  "staffCard": {
+    "years": "y.o."
+  },
+  "contacts": {
+    "title": "Contacts",
+    "email": "Email",
+    "telegram": "Telegram Channel",
+    "github": "GitHub",
+    "x": "X",
+    "vareps": "Vareps"
+  },
+  "languages": {
+    "Russian": "Russian",
+    "English": "English",
+    "Spanish": "Spanish",
+    "French": "French",
+    "German": "German",
+    "Chinese": "Chinese",
+    "Japanese": "Japanese"
+  },
+  "personal": {
+    "errorTitle": "Could not load the page",
+    "errorDescription": "The NMT Staff website is unavailable right now. Please try again a bit later.",
+    "retry": "Retry"
+  }
+}

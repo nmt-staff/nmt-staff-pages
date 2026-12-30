@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "nmtStaff": "NMT Staff"
+  },
+  "sections": {
+    "projects": "Проекты"
+  },
+  "staffCard": {
+    "years": "лет"
+  },
+  "contacts": {
+    "title": "Контакты",
+    "email": "Email",
+    "telegram": "Telegram-канал",
+    "github": "GitHub",
+    "x": "X",
+    "vareps": "Vareps"
+  },
+  "languages": {
+    "Russian": "Русский",
+    "English": "Английский",
+    "Spanish": "Испанский",
+    "French": "Французский",
+    "German": "Немецкий",
+    "Chinese": "Китайский",
+    "Japanese": "Японский"
+  },
+  "personal": {
+    "errorTitle": "Не удалось загрузить страницу",
+    "errorDescription": "Основной сайт NMT Staff сейчас недоступен. Попробуйте обновить страницу чуть позже.",
+    "retry": "Повторить"
+  }
+}
