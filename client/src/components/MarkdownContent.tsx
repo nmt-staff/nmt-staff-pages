@@ -21,7 +21,7 @@ export function MarkdownContent({ content, className }: MarkdownContentProps) {
     a: ({ href, children }) => (
       <a 
         href={href}
-        className="hover:underline text-primary" 
+        className="link-arrow" 
         target="_blank" 
         rel="noopener noreferrer"
       >
@@ -29,15 +29,8 @@ export function MarkdownContent({ content, className }: MarkdownContentProps) {
       </a>
     ),
     code: (props) => {
-      const { inline, className: codeClassName, children, ...rest } = props as any;
-      if (inline) {
-        return (
-          <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono text-foreground" {...rest}>
-            {children}
-          </code>
-        );
-      }
-      // For code blocks, return unstyled code - the pre component will handle styling
+      const { className: codeClassName, children, ...rest } = props as any;
+      // Inline code is styled via CSS (:not(pre) > code), code blocks inherit pre styling
       return <code className={codeClassName} {...rest}>{children}</code>;
     },
     pre: ({ children }) => {
@@ -84,7 +77,7 @@ export function MarkdownContent({ content, className }: MarkdownContentProps) {
   };
 
   return (
-    <div className={cn('max-w-none', className)}>
+    <div className={cn('markdown-content max-w-none', className)}>
       <ReactMarkdown 
         remarkPlugins={[remarkGfm]}
         components={components}

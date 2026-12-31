@@ -53,7 +53,7 @@ export function Header({ staff, siteUrl }: HeaderProps) {
                         href={staff.contacts.telegram_channel}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-primary transition-colors"
+                        className="link-arrow"
                         data-testid={`link-contact-telegram-${staff.endpoint}`}
                       >
                         {t('contacts.telegram')}
@@ -67,7 +67,7 @@ export function Header({ staff, siteUrl }: HeaderProps) {
                         href={staff.contacts.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-primary transition-colors"
+                        className="link-arrow"
                         data-testid={`link-contact-github-${staff.endpoint}`}
                       >
                         {t('contacts.github')}
@@ -81,7 +81,7 @@ export function Header({ staff, siteUrl }: HeaderProps) {
                         href={staff.contacts.x}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-primary transition-colors"
+                        className="link-arrow"
                         data-testid={`link-contact-x-${staff.endpoint}`}
                       >
                         {t('contacts.x')}
@@ -95,7 +95,7 @@ export function Header({ staff, siteUrl }: HeaderProps) {
                         href={staff.contacts.vare}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-primary transition-colors"
+                        className="link-arrow"
                         data-testid={`link-contact-vare-${staff.endpoint}`}
                       >
                         {t('contacts.vareps')}
