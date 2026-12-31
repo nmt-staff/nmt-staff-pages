@@ -376,6 +376,22 @@
   padding: 0;
 }
 
+.markdown-badge-link {
+  display: inline-block;
+  margin: 0.15rem 0.35rem 0.15rem 0;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.markdown-badge-link:hover {
+  text-decoration: none;
+}
+
+.markdown-badge-link img {
+  margin: 0;
+  max-width: 100%;
+}
+
 /* Text links: same color as surrounding text, dashed underline and trailing arrow */
 .link-arrow {
   color: inherit;

@@ -18,16 +18,48 @@ export function MarkdownContent({ content, className }: MarkdownContentProps) {
     ul: ({ children }) => <ul className="list-disc pl-6 mb-4 space-y-1">{children}</ul>,
     ol: ({ children }) => <ol className="list-decimal pl-6 mb-4 space-y-1">{children}</ol>,
     li: ({ children }) => <li>{children}</li>,
-    a: ({ href, children }) => (
-      <a 
-        href={href}
-        className="link-arrow" 
-        target="_blank" 
-        rel="noopener noreferrer"
-      >
-        {children}
-      </a>
-    ),
+    a: ({ href, children, node }) => {
+      const linkChildren = (node as any)?.children ?? [];
+      const isImageOnly =
+        linkChildren.length > 0 &&
+        linkChildren.every(
+          (child: any) => child.type === 'element' && child.tagName === 'img',
+        );
+
+      // Linked badges/images: render inline without arrow/underline,
+      // and as plain <img> so the link opens instead of the image lightbox.
+      if (isImageOnly) {
+        return (
+          <a
+            href={href}
+            className="markdown-badge-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {linkChildren.map((child: any, index: number) => (
+              <img
+                key={index}
+                src={child.properties?.src}
+                alt={child.properties?.alt ?? ''}
+                title={child.properties?.title}
+                className="inline-block align-middle my-0"
+              />
+            ))}
+          </a>
+        );
+      }
+
+      return (
+        <a 
+          href={href}
+          className="link-arrow" 
+          target="_blank" 
+          rel="noopener noreferrer"
+        >
+          {children}
+        </a>
+      );
+    },
     code: (props) => {
       const { className: codeClassName, children, ...rest } = props as any;
       // Inline code is styled via CSS (:not(pre) > code), code blocks inherit pre styling
